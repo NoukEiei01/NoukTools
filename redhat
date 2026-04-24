@@ -7,8 +7,7 @@
 # ============================================================
 
 # --- ตั้งค่าตรงนี้ ---
-TAILSCALE_AUTHKEY="tskey-auth-xxxxxxxxxx"   # ใส่ auth key ของคุณ
-# ---------------------
+# export TAILSCALE_AUTHKEY="tskey-auth-xxxxxxxxxx"
 
 # 1. ติดตั้ง Tailscale
 echo "[1] ติดตั้ง Tailscale..."
