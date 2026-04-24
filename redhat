@@ -1,0 +1,34 @@
+#!/bin/bash
+# ============================================================
+#  รันบน Fedora VM ผ่าน VNC Console
+#  1. ติดตั้ง Tailscale
+#  2. เชื่อมต่อด้วย Auth Key
+#  3. แก้ปัญหา SSH Password
+# ============================================================
+
+# --- ตั้งค่าตรงนี้ ---
+TAILSCALE_AUTHKEY="tskey-auth-xxxxxxxxxx"   # ใส่ auth key ของคุณ
+# ---------------------
+
+# 1. ติดตั้ง Tailscale
+echo "[1] ติดตั้ง Tailscale..."
+sudo dnf install -y tailscale
+sudo systemctl enable --now tailscaled
+
+# 2. เชื่อมต่อ Tailscale
+echo "[2] เชื่อมต่อ Tailscale..."
+sudo tailscale up --authkey=$TAILSCALE_AUTHKEY
+echo "[2] Tailscale IP:"
+tailscale ip
+
+# 3. แก้ปัญหา SSH Password
+echo "[3] แก้ SSH ให้ใช้ password ได้..."
+sudo systemctl enable --now sshd
+sudo sed -i 's/PasswordAuthentication no/PasswordAuthentication yes/' /etc/ssh/sshd_config
+sudo sed -i 's/PasswordAuthentication no/PasswordAuthentication yes/' /etc/ssh/sshd_config.d/*.conf 2>/dev/null
+sudo systemctl restart sshd
+
+echo "======================================"
+echo "เสร็จแล้ว! SSH เข้าได้ด้วย:"
+echo "ssh fedora@$(tailscale ip -4)"
+echo "======================================"
